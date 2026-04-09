@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+	<meta name="robots" content="noindex, nofollow">
+    <link rel="stylesheet"  href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+    <script src="https://unpkg.com/htmx.org"></script>
+
+    <style>
+        body { padding: 2rem; }
+        form { max-width: 400px; margin: 0 auto; }
+        #submitArea { text-align: center; margin-top: 1rem; }
+        #spinner { display: none; }
+        .htmx-request #submitBtn { display: none; }
+        .htmx-request #spinner { display: inline-block; }
+    </style>
+
+    <title>Служебные расходы</title>
+</head>
+<body>
+    <main class="container">
+
+        <form id="donationForm" hx-post="process_formx.php" hx-target="#submitArea" hx-swap="innerHTML">
+            <label for="amount">
+                Сумма:
+                <input type="number" id="amount" name="amount" required>
+            </label>
+            <label for="comment">
+                Комментарий:
+                <textarea id="comment" name="comment" required></textarea>
+            </label>
+            <label for="project">
+                Проект:
+                <input type="text" id="project" name="project" required>
+            </label>
+            <label for="phone">
+                Имя Фамилия:
+                <input type="text" id="name" name="name" required>
+            </label>
+            <label for="phone">
+                Телефон:
+                <input type="tel" id="phone" name="phone" required>
+            </label>
+            <div id="submitArea">
+                <button type="submit" id="submitBtn" disabled>Отравить запрос</button>
+                <div id="spinner">Обрабатываем...</div>
+            </div>
+        </form>
+        <div id="spinner" class="htmx-indicator">Обрабатываем...</div>
+        <div id="response"></div>
+    </main>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const form = document.getElementById('donationForm');
+            const submitBtn = document.getElementById('submitBtn');
+
+            function validateForm() {
+                const isValid = form.checkValidity();
+                submitBtn.disabled = !isValid;
+            }
+
+            form.addEventListener('input', validateForm);
+            validateForm(); // Initial check
+
+            // // Function to reset the form
+            // window.resetForm = function () {
+            //     form.reset();
+            //     document.getElementById('submitArea').innerHTML = '<button type="submit" id="submitBtn" disabled>Отравить запрос</button><div id="spinner">Обрабатываем...</div>';
+            //     validateForm();
+            // }
+        });
+    </script>
+</body>
+</html>
